@@ -221,7 +221,7 @@ func main() {
 	// This will cause SSE not to work!!!
 	//server.Use(gzip.Gzip(gzip.DefaultCompression))
 	server.Use(middleware.RequestId())
-	server.Use(middleware.Version())
+	// Ferry AI：不再在响应头 X-New-Api-Version 里公开版本号，版本号只给超级管理员看（GET /api/system-info/version）。
 	server.Use(middleware.I18n())
 	middleware.SetUpLogger(server)
 	InjectUmamiAnalytics()

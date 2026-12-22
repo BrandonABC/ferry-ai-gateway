@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -19,7 +20,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useTranslation } from 'react-i18next'
 
 import { SystemUpdateAction } from '@/features/system-update/system-update-action'
-import { useStatus } from '@/hooks/use-status'
+import { systemVersionQueryOptions } from '@/features/system-update/use-system-update'
 import { formatTimestamp } from '@/lib/format'
 
 import { SettingsSection } from '../components/settings-section'
@@ -31,11 +32,11 @@ type UpdateCheckerSectionProps = {
 
 export function UpdateCheckerSection(props: UpdateCheckerSectionProps) {
   const { t } = useTranslation()
-  const { status } = useStatus()
+  const versionQuery = useQuery(systemVersionQueryOptions)
   const uptime = props.startTime
     ? formatTimestamp(props.startTime)
     : t('Unknown')
-  const version = status?.version || props.currentVersion || t('Unknown')
+  const version = versionQuery.data || props.currentVersion || t('Unknown')
 
   return (
     <SettingsSection title={t('System maintenance')}>

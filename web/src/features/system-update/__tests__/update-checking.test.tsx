@@ -40,12 +40,15 @@ import { UpdateCheckerSection } from '@/features/system-settings/maintenance/upd
 import { api } from '@/lib/api'
 import { createAppQueryClient } from '@/lib/query-client'
 import { ROLE } from '@/lib/roles'
-import { STATUS_QUERY_KEY } from '@/lib/status-query'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { useSystemUpdatePreferencesStore, useSystemUpdateStore } from '../store'
 import { SystemUpdateAction } from '../system-update-action'
-import { SYSTEM_UPDATE_INTERVAL, useSystemUpdate } from '../use-system-update'
+import {
+  SYSTEM_UPDATE_INTERVAL,
+  systemVersionQueryOptions,
+  useSystemUpdate,
+} from '../use-system-update'
 
 const release = {
   tag_name: 'v1.0.0-rc.36',
@@ -55,6 +58,14 @@ const release = {
   body: 'Release notes for administrators.',
 }
 const fetchMock = vi.fn<typeof fetch>()
+
+// Ferry AI：当前版本号来自只有超级管理员能访问的 /api/system-info/version。
+function serveVersion(version: string) {
+  vi.mocked(api.get).mockResolvedValue({
+    data: { success: true, data: { version } },
+  })
+  client.setQueryData(systemVersionQueryOptions.queryKey, version)
+}
 let client: QueryClient
 
 function Wrapper(props: { children: ReactNode }) {
@@ -78,14 +89,13 @@ beforeEach(() => {
   useSystemUpdatePreferencesStore.setState({ ignoredVersionsByUserId: {} })
   useAuthStore
     .getState()
-    .auth.setUser({ id: 1, username: 'admin', role: ROLE.ADMIN })
+    .auth.setUser({ id: 1, username: 'admin', role: ROLE.SUPER_ADMIN })
   focusManager.setFocused(true)
   onlineManager.setOnline(true)
   fetchMock.mockReset()
   vi.stubGlobal('fetch', fetchMock)
   respondWithRelease()
   client = createAppQueryClient()
-  client.setQueryData(STATUS_QUERY_KEY, { version: 'v1.0.0-rc.35' })
   vi.spyOn(api, 'get').mockResolvedValue({
     data: { success: true, data: { version: 'v1.0.0-rc.35' } },
   })
@@ -106,7 +116,7 @@ afterEach(() => {
 })
 
 describe('administrator update entry', () => {
-  test.each([null, ROLE.USER])(
+  test.each([null, ROLE.USER, ROLE.ADMIN])(
     'hides the entry and makes no release request for role %s',
     (role) => {
       useAuthStore
@@ -124,8 +134,8 @@ describe('administrator update entry', () => {
     }
   )
 
-  test.each([ROLE.ADMIN, ROLE.SUPER_ADMIN])(
-    'automatically shows the update indicator for administrator role %s without opening a dialog',
+  test.each([ROLE.SUPER_ADMIN])(
+    'automatically shows the update indicator for super administrator role %s without opening a dialog',
     async (role) => {
       useAuthStore.getState().auth.setUser({ id: 1, username: 'admin', role })
       render(<SystemUpdateAction />, { wrapper: Wrapper })
@@ -201,7 +211,7 @@ describe('administrator update entry', () => {
 
   test('does not suggest a downgrade and updates every entry after a manual recheck', async () => {
     const user = userEvent.setup()
-    client.setQueryData(STATUS_QUERY_KEY, { version: 'v1.0.0-rc.37' })
+    serveVersion('v1.0.0-rc.37')
     render(
       <>
         <SystemUpdateAction />
@@ -234,9 +244,7 @@ describe('administrator update entry', () => {
       })
     ).toHaveLength(2)
 
-    act(() =>
-      client.setQueryData(STATUS_QUERY_KEY, { version: 'v1.0.0-rc.38' })
-    )
+    act(() => serveVersion('v1.0.0-rc.38'))
     expect(
       await screen.findAllByRole('button', { name: 'Check for updates' })
     ).toHaveLength(2)
@@ -246,7 +254,7 @@ describe('administrator update entry', () => {
     'shows an unknown current version for %s and allows ignoring the fetched release',
     async (version) => {
       const user = userEvent.setup()
-      client.setQueryData(STATUS_QUERY_KEY, { version })
+      serveVersion(version)
       render(<SystemUpdateAction presentation='version' />, {
         wrapper: Wrapper,
       })
@@ -378,7 +386,7 @@ describe('version label presentation', () => {
           finishRequest = resolve
         })
     )
-    client.setQueryData(STATUS_QUERY_KEY, { version: release.tag_name })
+    serveVersion(release.tag_name)
     render(<SystemUpdateAction presentation='version' />, { wrapper: Wrapper })
     const trigger = screen.getByRole('button', {
       name: 'System updates, current version: v1.0.0-rc.36',
@@ -398,8 +406,21 @@ describe('version label presentation', () => {
     ).not.toBeInTheDocument()
   })
 
+  test('loads the current version from the super admin version endpoint', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      data: { success: true, data: { version: 'v1.0.0-rc.40' } },
+    })
+    render(<SystemUpdateAction presentation='version' />, { wrapper: Wrapper })
+    expect(
+      await screen.findByRole('button', {
+        name: 'System updates, current version: v1.0.0-rc.40',
+      })
+    ).toBeInTheDocument()
+    expect(api.get).toHaveBeenCalledWith('/api/system-info/version')
+  })
+
   test('shows an unknown-version label when the server has not supplied a version', async () => {
-    client.setQueryData(STATUS_QUERY_KEY, { version: '' })
+    serveVersion('')
     render(<SystemUpdateAction presentation='version' />, { wrapper: Wrapper })
     const trigger = screen.getByRole('button', {
       name: 'System updates, current version: Unknown version',
@@ -431,7 +452,7 @@ describe('version label presentation', () => {
 
   test('keeps a long version accessible in the tooltip while constraining its visible label', async () => {
     const version = 'v1.0.0+long-build-metadata-for-a-custom-deployment'
-    client.setQueryData(STATUS_QUERY_KEY, { version })
+    serveVersion(version)
     render(<SystemUpdateAction presentation='version' />, { wrapper: Wrapper })
     const trigger = screen.getByRole('button', {
       name: `System updates, current version: ${version}`,
@@ -464,7 +485,7 @@ describe('version notification preferences', () => {
     localStorage.setItem('system-update-preferences:v1', String(saved))
     await useSystemUpdatePreferencesStore.persist.rehydrate()
     client = createAppQueryClient()
-    client.setQueryData(STATUS_QUERY_KEY, { version: 'v1.0.0-rc.35' })
+    serveVersion('v1.0.0-rc.35')
     const second = renderHook(useSystemUpdate, { wrapper: Wrapper })
     await waitFor(() => expect(second.result.current.hasUpdate).toBe(true))
     expect(second.result.current.isIgnored).toBe(true)
@@ -479,24 +500,28 @@ describe('version notification preferences', () => {
     act(() => useAuthStore.getState().auth.reset())
     expect(hook.result.current.shouldNotify).toBe(false)
     act(() =>
-      useAuthStore
-        .getState()
-        .auth.setUser({ id: 2, username: 'other-admin', role: ROLE.ADMIN })
+      useAuthStore.getState().auth.setUser({
+        id: 2,
+        username: 'other-admin',
+        role: ROLE.SUPER_ADMIN,
+      })
     )
     expect(hook.result.current.shouldNotify).toBe(true)
     act(() => hook.result.current.setIgnored(true))
     act(() =>
       useAuthStore
         .getState()
-        .auth.setUser({ id: 1, username: 'admin', role: ROLE.ADMIN })
+        .auth.setUser({ id: 1, username: 'admin', role: ROLE.SUPER_ADMIN })
     )
     expect(hook.result.current.isIgnored).toBe(true)
     act(() => hook.result.current.setIgnored(false))
     expect(hook.result.current.shouldNotify).toBe(true)
     act(() =>
-      useAuthStore
-        .getState()
-        .auth.setUser({ id: 2, username: 'other-admin', role: ROLE.ADMIN })
+      useAuthStore.getState().auth.setUser({
+        id: 2,
+        username: 'other-admin',
+        role: ROLE.SUPER_ADMIN,
+      })
     )
     expect(hook.result.current.isIgnored).toBe(true)
     expect(hook.result.current.shouldNotify).toBe(false)
@@ -637,7 +662,7 @@ describe('update cache and scheduling', () => {
     localStorage.setItem('system-update:v1', String(saved))
     await useSystemUpdateStore.persist.rehydrate()
     client = createAppQueryClient()
-    client.setQueryData(STATUS_QUERY_KEY, { version: 'v1.0.0-rc.35' })
+    serveVersion('v1.0.0-rc.35')
     const second = renderHook(useSystemUpdate, { wrapper: Wrapper })
     expect(second.result.current.hasUpdate).toBe(true)
     expect(fetchMock).toHaveBeenCalledTimes(1)

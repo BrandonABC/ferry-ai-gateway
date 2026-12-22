@@ -32,6 +32,7 @@ import {
   ServerCog,
   Settings,
   ShieldCheck,
+  Tags,
   Ticket,
   User,
   Users,
@@ -116,6 +117,12 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             title: t('Wallet'),
             url: '/wallet',
             icon: Wallet,
+          },
+          // Ferry AI：客户自己的合同价格，固定显示，不受后台侧边栏设置影响。
+          {
+            title: t('My prices'),
+            url: '/my-prices',
+            icon: Tags,
           },
           {
             title: t('Profile'),

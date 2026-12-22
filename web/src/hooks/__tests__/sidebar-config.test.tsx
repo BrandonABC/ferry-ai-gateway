@@ -104,7 +104,8 @@ describe('security sidebar visibility', () => {
       result.current
         .find((group) => group.id === 'personal')
         ?.items.map((item) => item.title)
-    ).toEqual(['Wallet', 'Profile', 'Security & Access'])
+      // Ferry AI：“我的价格”固定排在钱包后面。
+    ).toEqual(['Wallet', 'My prices', 'Profile', 'Security & Access'])
     expect(
       result.current
         .flatMap((group) => group.items)

@@ -16,6 +16,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { api } from '@/lib/api'
+import { requireServerSuccess } from '@/lib/server-error-message'
+
 import { selectLatestRelease, type SystemRelease } from './releases'
 
 export type UpdateCheckErrorCode =
@@ -69,4 +72,15 @@ export async function fetchLatestSystemRelease(
     clearTimeout(timeout)
     signal.removeEventListener('abort', cancel)
   }
+}
+
+/**
+ * Ferry AI：当前运行的版本号只给超级管理员看，/api/status 不再返回，
+ * 改由只有超级管理员能访问的接口提供。
+ */
+export async function fetchSystemVersion(): Promise<string> {
+  const res = await api.get<{ success: boolean; data?: { version?: string } }>(
+    '/api/system-info/version'
+  )
+  return requireServerSuccess(res.data).data?.version?.trim() ?? ''
 }

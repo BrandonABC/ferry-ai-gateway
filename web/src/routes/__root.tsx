@@ -97,12 +97,14 @@ function RootComponent() {
       <NavigationProgress />
       <Outlet />
       <Toaster closeButton duration={5000} position='top-center' richColors />
-      {import.meta.env.MODE === 'development' && (
-        <>
-          <ReactQueryDevtools buttonPosition='bottom-left' />
-          <TanStackRouterDevtools position='bottom-right' />
-        </>
-      )}
+      {/* Ferry AI：开发调试面板默认不显示，需要时用 PUBLIC_SHOW_DEVTOOLS=true bun run dev 打开 */}
+      {import.meta.env.MODE === 'development' &&
+        import.meta.env.PUBLIC_SHOW_DEVTOOLS === 'true' && (
+          <>
+            <ReactQueryDevtools buttonPosition='bottom-left' />
+            <TanStackRouterDevtools position='bottom-right' />
+          </>
+        )}
     </ThemeCustomizationProvider>
   )
 }

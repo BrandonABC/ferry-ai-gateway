@@ -27,14 +27,13 @@ import type { TFunction } from 'i18next'
 import { useEffect, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useStatus } from '@/hooks/use-status'
 import { handleServerError } from '@/lib/handle-server-error'
 import { ROLE } from '@/lib/roles'
-import { statusQueryOptions } from '@/lib/status-query'
 import { useAuthStore } from '@/stores/auth-store'
 
 import {
   fetchLatestSystemRelease,
+  fetchSystemVersion,
   UpdateCheckError,
   type UpdateCheckErrorCode,
 } from './api'
@@ -48,6 +47,12 @@ import {
 
 export const SYSTEM_UPDATE_INTERVAL = 60 * 60 * 1000
 export const SYSTEM_UPDATE_QUERY_KEY = ['system-update'] as const
+
+export const systemVersionQueryOptions = queryOptions({
+  queryKey: ['system-version'] as const,
+  queryFn: fetchSystemVersion,
+  meta: { errorToast: false },
+})
 
 export function getUpdateErrorMessage(
   code: UpdateCheckErrorCode,
@@ -69,9 +74,7 @@ export const systemUpdateQueryOptions = queryOptions({
   queryKey: SYSTEM_UPDATE_QUERY_KEY,
   queryFn: async ({ signal, client }): Promise<SystemUpdateSnapshot> => {
     // Refresh the running server version too, so an open tab notices upgrades.
-    void client
-      .fetchQuery({ ...statusQueryOptions, meta: { errorToast: false } })
-      .catch(() => undefined)
+    void client.fetchQuery(systemVersionQueryOptions).catch(() => undefined)
     let snapshot: SystemUpdateSnapshot
     try {
       const release = await fetchLatestSystemRelease(signal)
@@ -132,11 +135,15 @@ function isBrowserOnline(): boolean {
 export function useSystemUpdate() {
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.auth.user)
-  const isAdmin = (user?.role ?? 0) >= ROLE.ADMIN
+  // Ferry AI：版本号和更新检查只给超级管理员看。
+  const isAdmin = (user?.role ?? 0) >= ROLE.SUPER_ADMIN
   const visible = useSyncExternalStore(focusManager.subscribe, isPageVisible)
   const online = useSyncExternalStore(onlineManager.subscribe, isBrowserOnline)
-  const { status } = useStatus()
   const queryClient = useQueryClient()
+  const versionQuery = useQuery({
+    ...systemVersionQueryOptions,
+    enabled: isAdmin,
+  })
   const query = useQuery({
     ...systemUpdateQueryOptions,
     enabled: isAdmin && visible && online,
@@ -148,7 +155,7 @@ export function useSystemUpdate() {
     }
   }, [isAdmin, queryClient])
 
-  const version = status?.version?.trim()
+  const version = versionQuery.data
   const currentVersion =
     version === 'v0.0.0' || version === '0.0.0'
       ? undefined

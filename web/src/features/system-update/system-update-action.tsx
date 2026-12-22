@@ -42,8 +42,9 @@ type SystemUpdateActionProps = {
 }
 
 export function SystemUpdateAction(props: SystemUpdateActionProps) {
+  // Ferry AI：顶部的版本号和更新入口只给超级管理员看。
   const isAdmin = useAuthStore(
-    (state) => (state.auth.user?.role ?? 0) >= ROLE.ADMIN
+    (state) => (state.auth.user?.role ?? 0) >= ROLE.SUPER_ADMIN
   )
   if (!isAdmin) return null
   return <AdminSystemUpdateAction {...props} />

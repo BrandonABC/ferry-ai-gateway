@@ -18,8 +18,9 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Home } from '@/features/home'
+// Ferry AI：首页换成官网首页（features/ferry-site），原 new-api 首页（features/home）不再挂载。
+import { FerryHome } from '@/features/ferry-site'
 
 export const Route = createFileRoute('/')({
-  component: Home,
+  component: FerryHome,
 })

@@ -18,20 +18,18 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useTranslation } from 'react-i18next'
 
+import { PRIVACY_PATH, TERMS_PATH } from '@/features/ferry-site/lib/site-config'
 import { cn } from '@/lib/utils'
-
-import type { SystemStatus } from '../types'
 
 interface TermsFooterProps {
   variant?: 'sign-in' | 'sign-up'
   className?: string
-  status?: SystemStatus | null
 }
 
+// Ferry AI：协议固定指向官网的用户协议和隐私政策，不再按后台是否填写协议来决定显示。
 export function TermsFooter({
   variant = 'sign-in',
   className,
-  status,
 }: TermsFooterProps) {
   const { t } = useTranslation()
   const text =
@@ -39,55 +37,22 @@ export function TermsFooter({
       ? 'By clicking sign in, you agree to our'
       : 'By creating an account, you agree to our'
 
-  const hasUserAgreement = Boolean(status?.user_agreement_enabled)
-  const hasPrivacyPolicy = Boolean(status?.privacy_policy_enabled)
-
-  if (!hasUserAgreement && !hasPrivacyPolicy) {
-    return null
-  }
-
-  const agreementLink = {
-    label: 'User Agreement',
-    href: '/user-agreement',
-  }
-  const privacyLink = {
-    label: 'Privacy Policy',
-    href: '/privacy-policy',
-  }
-
-  const activeLinks =
-    hasUserAgreement || hasPrivacyPolicy
-      ? ([
-          hasUserAgreement ? agreementLink : null,
-          hasPrivacyPolicy ? privacyLink : null,
-        ].filter(Boolean) as Array<{ label: string; href: string }>)
-      : [agreementLink, privacyLink]
-
-  const [firstLink, secondLink] = activeLinks
-
   return (
     <p className={cn('text-muted-foreground text-center text-xs', className)}>
       {t(text)}{' '}
-      {firstLink && (
-        <a
-          href={firstLink.href}
-          className='hover:text-primary underline underline-offset-4'
-        >
-          {t(firstLink.label)}
-        </a>
-      )}
-      {secondLink && (
-        <>
-          {' '}
-          {t('and')}{' '}
-          <a
-            href={secondLink.href}
-            className='hover:text-primary underline underline-offset-4'
-          >
-            {t(secondLink.label)}
-          </a>
-        </>
-      )}
+      <a
+        href={TERMS_PATH}
+        className='hover:text-primary underline underline-offset-4'
+      >
+        {t('User Agreement')}
+      </a>{' '}
+      {t('and')}{' '}
+      <a
+        href={PRIVACY_PATH}
+        className='hover:text-primary underline underline-offset-4'
+      >
+        {t('Privacy Policy')}
+      </a>
       .
     </p>
   )
