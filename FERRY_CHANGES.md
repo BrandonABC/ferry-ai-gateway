@@ -3,8 +3,8 @@
 This repository is the source code of the Ferry AI service, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.21-2051
-- Date: 2026-12-21
+- Release: 2026.12.22-1512
+- Date: 2026-12-22
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
 ## Files changed from upstream
@@ -131,3 +131,4 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Added: `web/src/routes/terms.tsx`
 - Deleted: `web/src/routes/user-agreement.tsx`
 - Added: `web/src/styles/ferry-site.css`
+- Modified: `web/src/styles/theme.css`

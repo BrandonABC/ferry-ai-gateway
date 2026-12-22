@@ -95,6 +95,10 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 :root {
+  /* Say "light" outright: an SVG shown with <img> (the site logo) picks its
+     colours from this, not from the system setting, so a logo that is black
+     in light mode and white in dark mode stays visible either way. */
+  color-scheme: light;
   --radius: 1rem;
   --app-header-height: 3rem;
   /* Static build-channel fallback consumed when JS hasn't booted yet. */
