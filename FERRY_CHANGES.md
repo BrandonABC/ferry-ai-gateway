@@ -1,15 +1,16 @@
 # Ferry AI changes to New API
 
-This repository is the source code of the Ferry AI service, a modified version of
+Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.22-2148
+- Release: 2026.12.22-2208
 - Date: 2026-12-22
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
 ## Files changed from upstream
 
 - Deleted: `.github/dependabot.yml`
+- Modified: `README.md`
 - Added: `controller/channel_authenticity.go`
 - Added: `controller/ferry_settlement.go`
 - Added: `controller/ferry_version.go`
