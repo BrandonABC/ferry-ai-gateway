@@ -7862,6 +7862,9 @@
     "Keep the site description within 200 characters": "Описание сайта не должно превышать 200 символов",
     "Shown in search results and link previews. Leave empty to use the default.": "Отображается в результатах поиска и превью ссылок. Оставьте пустым, чтобы использовать описание по умолчанию.",
     "Site Description": "Описание сайта",
-    "Unified AI API gateway and admin dashboard.": "Единый шлюз AI API и панель администратора."
+    "Unified AI API gateway and admin dashboard.": "Единый шлюз AI API и панель администратора.",
+    "Link Preview Image URL": "URL изображения для превью ссылок",
+    "https://example.com/preview.png": "https://example.com/preview.png",
+    "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.": "Изображение для превью ссылок. Используйте PNG или JPG: большинство приложений не показывают SVG. Если поле пустое, используется логотип."
   }
 }

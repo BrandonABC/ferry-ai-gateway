@@ -3,7 +3,7 @@
 Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.23-0910
+- Release: 2026.12.23-1005
 - Date: 2026-12-23
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
@@ -39,6 +39,7 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 - Modified: `setting/billing_setting/builtin_billing.go`
 - Added: `web/public/ferry-helm-auto.svg`
 - Added: `web/public/ferry-icon.svg`
+- Added: `web/public/ferry-preview.png`
 - Deleted: `web/src/components/layout/components/__tests__/footer-html.test.tsx`
 - Deleted: `web/src/components/layout/components/footer.tsx`
 - Deleted: `web/src/features/about/api.ts`

@@ -37,6 +37,7 @@ const SITE_SECTIONS = [
           SystemName: settings.SystemName,
           SiteDescription: settings.SiteDescription,
           Logo: settings.Logo,
+          SitePreviewImage: settings.SitePreviewImage,
           ServerAddress: settings.ServerAddress,
           TaskPublicAddress: settings.TaskPublicAddress,
         }}

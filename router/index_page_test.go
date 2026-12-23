@@ -17,8 +17,10 @@ const testIndexPage = `<html><head>
   <link rel="icon" href="/favicon.ico"></head><body></body></html>`
 
 func TestRenderIndexPage(t *testing.T) {
-	oldName, oldDesc, oldLogo := common.SystemName, common.SiteDescription, common.Logo
-	t.Cleanup(func() { common.SystemName, common.SiteDescription, common.Logo = oldName, oldDesc, oldLogo })
+	oldName, oldDesc, oldLogo, oldImage := common.SystemName, common.SiteDescription, common.Logo, common.SitePreviewImage
+	t.Cleanup(func() {
+		common.SystemName, common.SiteDescription, common.Logo, common.SitePreviewImage = oldName, oldDesc, oldLogo, oldImage
+	})
 
 	t.Run("site settings replace title, description and icon", func(t *testing.T) {
 		common.SystemName, common.SiteDescription, common.Logo = "Ferry <AI>", "One API for every model", "https://example.com/logo.svg"
@@ -32,7 +34,16 @@ func TestRenderIndexPage(t *testing.T) {
 		assert.Contains(t, page, `/>`+"\n"+`</head>`)
 	})
 
+	t.Run("preview image replaces the logo in og:image only", func(t *testing.T) {
+		common.SystemName, common.Logo, common.SitePreviewImage = "Ferry AI", "https://example.com/logo.svg", "https://example.com/preview.png"
+		page := string(renderIndexPage([]byte(testIndexPage)))
+		assert.Contains(t, page, `<meta property="og:image" content="https://example.com/preview.png" />`)
+		assert.Contains(t, page, `<link rel="icon" href="https://example.com/logo.svg">`)
+		assert.NotContains(t, page, `og:image" content="https://example.com/logo.svg"`)
+	})
+
 	t.Run("unset description and logo keep the build defaults", func(t *testing.T) {
+		common.SitePreviewImage = ""
 		common.SystemName, common.SiteDescription, common.Logo = "Ferry AI", "", ""
 		page := string(renderIndexPage([]byte(testIndexPage)))
 		assert.Contains(t, page, `<title>Ferry AI</title>`)

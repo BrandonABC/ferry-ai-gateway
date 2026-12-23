@@ -50,6 +50,7 @@ const _systemInfoSchema = z.object({
   ServerAddress: z.string().optional(),
   TaskPublicAddress: z.string().refine(isValidTaskPublicAddress),
   Logo: z.string().url().optional().or(z.literal('')),
+  SitePreviewImage: z.string().url().optional().or(z.literal('')),
 })
 
 type SystemInfoFormValues = z.infer<typeof _systemInfoSchema>
@@ -73,6 +74,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
     ServerAddress: normalizeValue(defaultValues.ServerAddress),
     TaskPublicAddress: normalizeValue(defaultValues.TaskPublicAddress),
     Logo: normalizeValue(defaultValues.Logo),
+    SitePreviewImage: normalizeValue(defaultValues.SitePreviewImage),
   }
 
   const systemInfoSchemaWithI18n = z.object({
@@ -93,6 +95,7 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
         ),
     }),
     Logo: z.string().url().optional().or(z.literal('')),
+    SitePreviewImage: z.string().url().optional().or(z.literal('')),
   })
 
   const { form, handleSubmit, handleReset, isDirty, isSubmitting } =
@@ -229,6 +232,28 @@ export function SystemInfoSection({ defaultValues }: SystemInfoSectionProps) {
                     </FormControl>
                     <FormDescription>
                       {t('URL to your logo image (optional)')}
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name='SitePreviewImage'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('Link Preview Image URL')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t('https://example.com/preview.png')}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      {t(
+                        'Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.'
+                      )}
                     </FormDescription>
                     <FormMessage />
                   </FormItem>

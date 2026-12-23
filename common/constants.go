@@ -18,6 +18,10 @@ var Logo = ""
 
 // SiteDescription, when set, replaces the description in the served index page.
 var SiteDescription = ""
+
+// SitePreviewImage, when set, is the link preview image of the served index
+// page. Link previews often cannot show SVG, so this is usually a PNG.
+var SitePreviewImage = ""
 var TopUpLink = ""
 
 // var ChatLink = ""

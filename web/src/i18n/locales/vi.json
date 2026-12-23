@@ -7862,6 +7862,9 @@
     "Keep the site description within 200 characters": "Mô tả trang web không được vượt quá 200 ký tự",
     "Shown in search results and link previews. Leave empty to use the default.": "Hiển thị trong kết quả tìm kiếm và bản xem trước liên kết. Để trống để dùng mô tả mặc định.",
     "Site Description": "Mô tả trang web",
-    "Unified AI API gateway and admin dashboard.": "Cổng AI API hợp nhất và bảng điều khiển quản trị."
+    "Unified AI API gateway and admin dashboard.": "Cổng AI API hợp nhất và bảng điều khiển quản trị.",
+    "Link Preview Image URL": "URL ảnh xem trước liên kết",
+    "https://example.com/preview.png": "https://example.com/preview.png",
+    "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.": "Ảnh hiển thị trong bản xem trước liên kết. Hãy dùng PNG hoặc JPG vì hầu hết ứng dụng không hiển thị được SVG. Để trống sẽ dùng logo."
   }
 }

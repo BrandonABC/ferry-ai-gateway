@@ -7862,6 +7862,9 @@
     "Keep the site description within 200 characters": "Keep the site description within 200 characters",
     "Shown in search results and link previews. Leave empty to use the default.": "Shown in search results and link previews. Leave empty to use the default.",
     "Site Description": "Site Description",
-    "Unified AI API gateway and admin dashboard.": "Unified AI API gateway and admin dashboard."
+    "Unified AI API gateway and admin dashboard.": "Unified AI API gateway and admin dashboard.",
+    "Link Preview Image URL": "Link Preview Image URL",
+    "https://example.com/preview.png": "https://example.com/preview.png",
+    "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.": "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty."
   }
 }

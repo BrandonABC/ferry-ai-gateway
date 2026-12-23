@@ -7862,6 +7862,9 @@
     "Keep the site description within 200 characters": "La description du site ne doit pas dépasser 200 caractères",
     "Shown in search results and link previews. Leave empty to use the default.": "Affichée dans les résultats de recherche et les aperçus de liens. Laissez vide pour utiliser la valeur par défaut.",
     "Site Description": "Description du site",
-    "Unified AI API gateway and admin dashboard.": "Passerelle d'API IA unifiée et tableau de bord d'administration."
+    "Unified AI API gateway and admin dashboard.": "Passerelle d'API IA unifiée et tableau de bord d'administration.",
+    "Link Preview Image URL": "URL de l'image d'aperçu des liens",
+    "https://example.com/preview.png": "https://example.com/preview.png",
+    "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.": "Image affichée dans les aperçus de liens. Utilisez un PNG ou un JPG, car la plupart des applications n'affichent pas le SVG. Le logo est utilisé si le champ est vide."
   }
 }

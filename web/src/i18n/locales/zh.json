@@ -7862,6 +7862,9 @@
     "Keep the site description within 200 characters": "站点描述不能超过 200 个字符",
     "Shown in search results and link previews. Leave empty to use the default.": "显示在搜索结果和链接预览中。留空则使用默认描述。",
     "Site Description": "站点描述",
-    "Unified AI API gateway and admin dashboard.": "统一的 AI API 网关和管理控制台。"
+    "Unified AI API gateway and admin dashboard.": "统一的 AI API 网关和管理控制台。",
+    "Link Preview Image URL": "链接预览图 URL",
+    "https://example.com/preview.png": "https://example.com/preview.png",
+    "Image shown in link previews. Use a PNG or JPG, since most apps cannot show SVG. Falls back to the logo when empty.": "链接预览中显示的图片。请使用 PNG 或 JPG，大多数应用无法显示 SVG。留空则使用 Logo。"
   }
 }

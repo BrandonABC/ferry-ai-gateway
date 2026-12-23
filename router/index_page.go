@@ -17,13 +17,18 @@ var (
 	indexOpenGraphLabel = "<!--site meta-->"
 )
 
-// renderIndexPage fills the page title, description and icon from the site
-// settings, so link previews that do not run JavaScript show the configured
-// site instead of the build defaults. Unset settings keep the build defaults.
+// renderIndexPage fills the page title, description, icon and preview image
+// from the site settings, so link previews that do not run JavaScript show the
+// configured site instead of the build defaults. Unset settings keep the build
+// defaults; the preview image falls back to the logo.
 func renderIndexPage(page []byte) []byte {
 	name := strings.TrimSpace(common.SystemName)
 	description := strings.TrimSpace(common.SiteDescription)
 	logo := strings.TrimSpace(common.Logo)
+	previewImage := strings.TrimSpace(common.SitePreviewImage)
+	if previewImage == "" {
+		previewImage = logo
+	}
 
 	var og strings.Builder
 	if name != "" {
@@ -39,9 +44,10 @@ func renderIndexPage(page []byte) []byte {
 		og.WriteString(`<meta property="og:description" content="` + escaped + `" />`)
 	}
 	if logo != "" {
-		escaped := html.EscapeString(logo)
-		page = indexIconLink.ReplaceAllLiteral(page, []byte(`<link rel="icon" href="`+escaped+`">`))
-		og.WriteString(`<meta property="og:image" content="` + escaped + `" />`)
+		page = indexIconLink.ReplaceAllLiteral(page, []byte(`<link rel="icon" href="`+html.EscapeString(logo)+`">`))
+	}
+	if previewImage != "" {
+		og.WriteString(`<meta property="og:image" content="` + html.EscapeString(previewImage) + `" />`)
 	}
 	if og.Len() == 0 {
 		return page
