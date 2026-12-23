@@ -292,11 +292,25 @@
 }
 
 /* footer */
-.fa-foot { background: var(--ink); padding: 36px 0 44px; font-size: 13px; color: #8a8a87; }
+.fa-foot { background: var(--ink); padding: 64px 0 36px; font-size: 14px; color: #8a8a87; }
 .fa-foot a { color: #d4d4d0; transition: color .2s; }
-.fa-foot-row { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
-.fa-foot-links { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 .fa-foot a:hover { color: #fff; }
+.fa-foot-top { display: flex; justify-content: space-between; gap: 40px 64px; flex-wrap: wrap; padding-bottom: 48px; }
+.fa-foot-brand p { margin-top: 10px; }
+.fa-foot .fa-foot-name { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+.fa-foot-cols { display: flex; gap: 32px 72px; flex-wrap: wrap; }
+.fa-foot-col { display: flex; flex-direction: column; gap: 12px; min-width: 96px; }
+.fa-foot-head { font-size: 12px; letter-spacing: .08em; color: #8a8a87; margin-bottom: 4px; }
+.fa-foot-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 32px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--dark-line); font-size: 13px; }
+.fa-foot-credit { margin-left: auto; text-align: right; font-size: 11px; color: #5c5c59; }
+.fa-foot .fa-foot-credit a { color: #74746f; }
+.fa-foot .fa-foot-credit a:hover { color: #bdbdb8; }
+@media (max-width: 560px) {
+  .fa-foot { padding: 48px 0 28px; }
+  .fa-foot-top { padding-bottom: 36px; }
+  .fa-foot-cols { gap: 28px 48px; }
+  .fa-foot-credit { margin-left: 0; text-align: left; }
+}
 
 @media (max-width: 900px) {
   .fa-section { padding: 88px 0; }
@@ -435,11 +449,9 @@
 .fa-legal-toc a:hover { color: var(--ink); border-left-color: var(--ink); }
 .fa-legal-title { font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 650; }
 .fa-legal-meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
-.fa-legal-draft { margin-top: 28px; padding: 14px 18px; border: 1px dashed #cfcfcb; border-radius: 12px; font-size: 14px; color: var(--ink-2); background: var(--white); }
 .fa-legal article section { padding-top: 40px; scroll-margin-top: 104px; }
 .fa-legal article h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 .fa-legal article p { margin-top: 12px; font-size: 16px; line-height: 1.8; color: var(--ink-2); }
-.fa-legal article .fa-legal-hint { font-size: 14px; color: var(--muted); }
 @media (max-width: 900px) {
   .fa-legal { padding: 56px 0 88px; }
   .fa-legal-layout { grid-template-columns: 1fr; gap: 40px; }

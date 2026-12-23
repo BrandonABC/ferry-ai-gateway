@@ -3,7 +3,7 @@
 This repository is the source code of the Ferry AI service, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.22-1512
+- Release: 2026.12.22-1630
 - Date: 2026-12-22
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
@@ -18,6 +18,8 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Modified: `middleware/cors.go`
 - Deleted: `middleware/header_nav.go`
 - Deleted: `middleware/header_nav_test.go`
+- Modified: `pkg/jsplugin/host.go`
+- Modified: `pluginkit/host.go`
 - Modified: `router/access_token_scope_test.go`
 - Modified: `router/api-router.go`
 - Added: `router/ferry_public_routes_test.go`
