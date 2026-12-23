@@ -1,8 +1,4 @@
 {
-  "Keep the site description within 200 characters": "站点描述不能超过 200 个字符",
-  "Shown in search results and link previews. Leave empty to use the default.": "显示在搜索结果和链接预览中。留空则使用默认描述。",
-  "Site Description": "站点描述",
-  "Unified AI API gateway and admin dashboard.": "统一的 AI API 网关和管理控制台。",
   "translation": {
     "360": "360",
     "1000": "1000",
@@ -7862,6 +7858,10 @@
     "By model": "按模型",
     "Upstream payable is estimated as the official price of each request times the upstream discount set on the server.": "应付上游按每次请求的官方价乘以服务器上设置的进货折扣估算。",
     "The upstream discount is not set, so upstream payable is shown at the official price.": "未设置进货折扣，应付上游按官方价显示。",
-    "Click refresh to load upstream payable and downstream spend.": "点击刷新，查看应付上游和下游消耗。"
+    "Click refresh to load upstream payable and downstream spend.": "点击刷新，查看应付上游和下游消耗。",
+    "Keep the site description within 200 characters": "站点描述不能超过 200 个字符",
+    "Shown in search results and link previews. Leave empty to use the default.": "显示在搜索结果和链接预览中。留空则使用默认描述。",
+    "Site Description": "站点描述",
+    "Unified AI API gateway and admin dashboard.": "统一的 AI API 网关和管理控制台。"
   }
 }

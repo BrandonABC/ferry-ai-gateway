@@ -1,8 +1,4 @@
 {
-  "Keep the site description within 200 characters": "Описание сайта не должно превышать 200 символов",
-  "Shown in search results and link previews. Leave empty to use the default.": "Отображается в результатах поиска и превью ссылок. Оставьте пустым, чтобы использовать описание по умолчанию.",
-  "Site Description": "Описание сайта",
-  "Unified AI API gateway and admin dashboard.": "Единый шлюз AI API и панель администратора.",
   "translation": {
     "360": "360",
     "1000": "1000",
@@ -7862,6 +7858,10 @@
     "By model": "By model",
     "Upstream payable is estimated as the official price of each request times the upstream discount set on the server.": "Сумма к оплате поставщику оценивается как официальная цена каждого запроса, умноженная на скидку поставщика, заданную на сервере.",
     "The upstream discount is not set, so upstream payable is shown at the official price.": "Скидка поставщика не задана, поэтому сумма к оплате показана по официальной цене.",
-    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend."
+    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend.",
+    "Keep the site description within 200 characters": "Описание сайта не должно превышать 200 символов",
+    "Shown in search results and link previews. Leave empty to use the default.": "Отображается в результатах поиска и превью ссылок. Оставьте пустым, чтобы использовать описание по умолчанию.",
+    "Site Description": "Описание сайта",
+    "Unified AI API gateway and admin dashboard.": "Единый шлюз AI API и панель администратора."
   }
 }

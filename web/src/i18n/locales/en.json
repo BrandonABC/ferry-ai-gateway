@@ -1,8 +1,4 @@
 {
-  "Keep the site description within 200 characters": "Keep the site description within 200 characters",
-  "Shown in search results and link previews. Leave empty to use the default.": "Shown in search results and link previews. Leave empty to use the default.",
-  "Site Description": "Site Description",
-  "Unified AI API gateway and admin dashboard.": "Unified AI API gateway and admin dashboard.",
   "translation": {
     "360": "360",
     "1000": "1000",
@@ -7862,6 +7858,10 @@
     "By model": "By model",
     "Upstream payable is estimated as the official price of each request times the upstream discount set on the server.": "Upstream payable is estimated as the official price of each request times the upstream discount set on the server.",
     "The upstream discount is not set, so upstream payable is shown at the official price.": "The upstream discount is not set, so upstream payable is shown at the official price.",
-    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend."
+    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend.",
+    "Keep the site description within 200 characters": "Keep the site description within 200 characters",
+    "Shown in search results and link previews. Leave empty to use the default.": "Shown in search results and link previews. Leave empty to use the default.",
+    "Site Description": "Site Description",
+    "Unified AI API gateway and admin dashboard.": "Unified AI API gateway and admin dashboard."
   }
 }

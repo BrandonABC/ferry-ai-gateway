@@ -1,8 +1,4 @@
 {
-  "Keep the site description within 200 characters": "La description du site ne doit pas dépasser 200 caractères",
-  "Shown in search results and link previews. Leave empty to use the default.": "Affichée dans les résultats de recherche et les aperçus de liens. Laissez vide pour utiliser la valeur par défaut.",
-  "Site Description": "Description du site",
-  "Unified AI API gateway and admin dashboard.": "Passerelle d'API IA unifiée et tableau de bord d'administration.",
   "translation": {
     "360": "360",
     "1000": "1000",
@@ -7862,6 +7858,10 @@
     "By model": "By model",
     "Upstream payable is estimated as the official price of each request times the upstream discount set on the server.": "Le montant dû au fournisseur est estimé à partir du prix officiel de chaque requête multiplié par la remise fournisseur définie sur le serveur.",
     "The upstream discount is not set, so upstream payable is shown at the official price.": "La remise fournisseur n'est pas définie : le montant dû est affiché au prix officiel.",
-    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend."
+    "Click refresh to load upstream payable and downstream spend.": "Click refresh to load upstream payable and downstream spend.",
+    "Keep the site description within 200 characters": "La description du site ne doit pas dépasser 200 caractères",
+    "Shown in search results and link previews. Leave empty to use the default.": "Affichée dans les résultats de recherche et les aperçus de liens. Laissez vide pour utiliser la valeur par défaut.",
+    "Site Description": "Description du site",
+    "Unified AI API gateway and admin dashboard.": "Passerelle d'API IA unifiée et tableau de bord d'administration."
   }
 }
