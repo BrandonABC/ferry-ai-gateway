@@ -3,13 +3,15 @@
 This repository is the source code of the Ferry AI service, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.22-1630
+- Release: 2026.12.22-2148
 - Date: 2026-12-22
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
 ## Files changed from upstream
 
 - Deleted: `.github/dependabot.yml`
+- Added: `controller/channel_authenticity.go`
+- Added: `controller/ferry_settlement.go`
 - Added: `controller/ferry_version.go`
 - Modified: `controller/misc.go`
 - Deleted: `controller/rankings.go`
@@ -22,8 +24,15 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Modified: `pluginkit/host.go`
 - Modified: `router/access_token_scope_test.go`
 - Modified: `router/api-router.go`
+- Modified: `router/channel-router.go`
 - Added: `router/ferry_public_routes_test.go`
+- Added: `service/ferry_settlement.go`
+- Added: `service/ferry_settlement_test.go`
+- Added: `service/model_authenticity.go`
+- Added: `service/model_authenticity_test.go`
+- Modified: `setting/billing_setting/builtin_billing.go`
 - Added: `web/public/ferry-helm-auto.svg`
+- Added: `web/public/ferry-icon.svg`
 - Deleted: `web/src/components/layout/components/__tests__/footer-html.test.tsx`
 - Deleted: `web/src/components/layout/components/footer.tsx`
 - Deleted: `web/src/features/about/api.ts`
@@ -31,12 +40,21 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Deleted: `web/src/features/about/types.ts`
 - Modified: `web/src/features/auth/__tests__/email-delivery.test.tsx`
 - Added: `web/src/features/auth/__tests__/legal-consent.test.tsx`
+- Modified: `web/src/features/auth/auth-layout.tsx`
 - Modified: `web/src/features/auth/components/legal-consent.tsx`
 - Modified: `web/src/features/auth/components/terms-footer.tsx`
 - Modified: `web/src/features/auth/sign-in/components/user-auth-form.tsx`
 - Modified: `web/src/features/auth/sign-in/index.tsx`
 - Modified: `web/src/features/auth/sign-up/components/sign-up-form.tsx`
 - Modified: `web/src/features/auth/sign-up/index.tsx`
+- Modified: `web/src/features/channels/api.ts`
+- Modified: `web/src/features/channels/components/channels-dialogs.tsx`
+- Modified: `web/src/features/channels/components/channels-provider.tsx`
+- Modified: `web/src/features/channels/components/data-table-row-actions.tsx`
+- Added: `web/src/features/channels/components/dialogs/channel-authenticity-dialog.tsx`
+- Added: `web/src/features/dashboard/components/settlement/settlement-panel.tsx`
+- Modified: `web/src/features/dashboard/index.tsx`
+- Modified: `web/src/features/dashboard/section-registry.tsx`
 - Added: `web/src/features/ferry-console/my-prices/__tests__/my-prices.test.tsx`
 - Added: `web/src/features/ferry-console/my-prices/index.tsx`
 - Renamed: `web/src/features/home/components/connection-line.tsx` → `web/src/features/ferry-console/my-prices/select-account-models.ts`
@@ -111,6 +129,7 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Modified: `web/src/features/system-update/use-system-update.ts`
 - Modified: `web/src/hooks/__tests__/sidebar-config.test.tsx`
 - Added: `web/src/hooks/__tests__/top-nav-links.test.tsx`
+- Modified: `web/src/hooks/use-sidebar-config.ts`
 - Modified: `web/src/hooks/use-sidebar-data.ts`
 - Modified: `web/src/hooks/use-top-nav-links.ts`
 - Modified: `web/src/i18n/locales/en.json`
@@ -132,5 +151,6 @@ This repository is the source code of the Ferry AI service, a modified version o
 - Deleted: `web/src/routes/rankings/index.tsx`
 - Added: `web/src/routes/terms.tsx`
 - Deleted: `web/src/routes/user-agreement.tsx`
+- Added: `web/src/styles/ferry-auth.css`
 - Added: `web/src/styles/ferry-site.css`
 - Modified: `web/src/styles/theme.css`

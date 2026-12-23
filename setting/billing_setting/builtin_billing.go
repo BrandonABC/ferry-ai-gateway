@@ -1,6 +1,22 @@
 package billing_setting
 
-import "github.com/QuantumNous/new-api/constant"
+import (
+	"fmt"
+
+	"github.com/QuantumNous/new-api/constant"
+)
+
+// gptTextExpr builds an OpenAI text model price from its official Standard
+// rates in USD per million tokens. Requests above 272K input tokens bill the
+// whole request at the long-context rates: input, cache reads and cache
+// writes at 2x, output at 1.5x. cc12h, the 12h cache write, is twice cc.
+func gptTextExpr(input, output, cacheRead, cacheWrite float64) string {
+	return fmt.Sprintf(
+		`len <= 272000 ? tier("standard", p * %g + c * %g + cr * %g + cc * %g + cc12h * %g) : tier("long_context", p * %g + c * %g + cr * %g + cc * %g + cc12h * %g)`,
+		input, output, cacheRead, cacheWrite, cacheWrite*2,
+		input*2, output*1.5, cacheRead*2, cacheWrite*2, cacheWrite*4,
+	)
+}
 
 // deepSeekPeak is DeepSeek's peak window: Monday to Friday, 09:00-12:00 and
 // 14:00-18:00 Beijing time. The Chinese public holidays DeepSeek bills
@@ -23,7 +39,16 @@ var builtinBillingExpr = map[string]string{
 	// rates apply to the whole request.
 	// Do not infer service-tier discounts from incoming request parameters:
 	// channels filter service_tier by default, so it may not reach the upstream.
-	"gpt-6-astra": `len <= 272000 ? tier("standard", p * 10 + c * 50 + cr * 1 + cc * 12.5 + cc12h * 25) : tier("long_context", p * 20 + c * 75 + cr * 2 + cc * 25 + cc12h * 50)`,
+	"gpt-6-astra":   gptTextExpr(10, 50, 1, 12.5),
+	"gpt-6.3-astra": gptTextExpr(8, 40, 0.4, 10),
+	"gpt-6.2-sol":   gptTextExpr(2, 10, 0.1, 2.5),
+	"gpt-6.2-astra": gptTextExpr(8, 40, 0.4, 10),
+	"gpt-6-luna":    gptTextExpr(0.1, 0.5, 0.01, 0.125),
+	"gpt-6-sol":     gptTextExpr(2, 10, 0.2, 2.5),
+	"gpt-5.6-sol":   gptTextExpr(5, 30, 0.5, 6.25),
+	"gpt-5.6-terra": gptTextExpr(2, 12, 0.2, 2.5),
+	"gpt-5.6-luna":  gptTextExpr(0.2, 1.2, 0.02, 0.25),
+	"gpt-5.5":       gptTextExpr(5, 30, 0.5, 6.25),
 	// https://api-docs.deepseek.com/quick_start/pricing (2026-10-17). Off-peak
 	// is half the peak price. deepseek-v4-flash and deepseek-v4-flash-vision-exp
 	// run on V4.1 Flash and bill at the Flash price. Images bill as input

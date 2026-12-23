@@ -110,6 +110,11 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
     setOpen('test-channel')
   }
 
+  const handleAuthenticity = () => {
+    setCurrentRow(channel)
+    setOpen('authenticity-check')
+  }
+
   const handleDirectTest = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
     setIsTesting(true)
@@ -282,6 +287,13 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             {t('Test Connection')}
             <DropdownMenuShortcut>
               <PlugZap size={16} />
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem onClick={handleAuthenticity}>
+            {t('Check model authenticity')}
+            <DropdownMenuShortcut>
+              <Gauge size={16} />
             </DropdownMenuShortcut>
           </DropdownMenuItem>
 

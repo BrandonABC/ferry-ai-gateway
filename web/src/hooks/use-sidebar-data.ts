@@ -86,6 +86,12 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             icon: LayoutDashboard,
           },
           {
+            title: t('Upstream Settlement'),
+            url: '/dashboard/settlement',
+            icon: LayoutDashboard,
+            requiredRole: ROLE.SUPER_ADMIN,
+          },
+          {
             title: t('API Keys'),
             url: '/keys',
             icon: Key,

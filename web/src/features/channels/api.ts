@@ -341,6 +341,39 @@ export async function batchSetChannelTag(
 /**
  * Test channel connectivity
  */
+export type ChannelAuthenticityCheck = {
+  id: string
+  pass: boolean
+  detail: string
+}
+
+export type ChannelAuthenticityReport = {
+  channel_id: number
+  channel_name: string
+  requested_model: string
+  returned_model: string
+  verdict: string
+  failed: string[]
+  checks: ChannelAuthenticityCheck[]
+  note: string
+}
+
+export async function probeChannelAuthenticity(
+  id: number,
+  params?: { model?: string }
+): Promise<ChannelAuthenticityReport> {
+  const res = await api.get<{
+    success: boolean
+    data: ChannelAuthenticityReport
+    message?: string
+  }>(
+    `/api/channel/authenticity/${id}`,
+    channelActionConfig({ params, timeout: 180000 })
+  )
+  requireServerSuccess(res.data)
+  return res.data.data
+}
+
 export async function testChannel(
   id: number,
   params?: { model?: string; endpoint_type?: string; stream?: boolean }

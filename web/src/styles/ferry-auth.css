@@ -1,0 +1,76 @@
+/* Ferry AI 登录、注册页：沿用官网浅色纸面、黑色按钮和船舵标志。 */
+.fa-auth {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #fafaf8;
+  color: #0a0a0a;
+}
+
+.fa-auth-brand {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0a0a0a;
+  text-decoration: none;
+}
+
+.fa-auth-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.fa-auth-brand span {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fa-auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 16px 40px;
+}
+
+.fa-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid #e6e6e3;
+  border-radius: 24px;
+  padding: 36px 32px;
+}
+
+.fa-auth-card h2 {
+  color: #0a0a0a;
+  letter-spacing: -0.03em;
+}
+
+.fa-auth-card input,
+.fa-auth-card button[role='combobox'] {
+  background: #fafaf8;
+  border-color: #e6e6e3;
+  color: #0a0a0a;
+}
+
+.fa-auth-card button[type='submit'] {
+  height: 44px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.fa-auth-card button[type='submit']:hover {
+  opacity: 0.82;
+}
+
+.fa-auth-card a {
+  color: #0a0a0a;
+}

@@ -37,6 +37,7 @@ import { useAuthStore } from '@/stores/auth-store'
 
 import { ModelsChartPreferences } from './components/models/models-chart-preferences'
 import { ModelsFilter } from './components/models/models-filter-dialog'
+import { SettlementPanel } from './components/settlement/settlement-panel'
 import { OverviewDashboard } from './components/overview/overview-dashboard'
 import { DEFAULT_TIME_GRANULARITY } from './constants'
 import {
@@ -194,6 +195,9 @@ const SECTION_META: Record<DashboardSectionId, { titleKey: string }> = {
   users: {
     titleKey: 'User Analytics',
   },
+  settlement: {
+    titleKey: 'Upstream Settlement',
+  },
 }
 
 export function Dashboard() {
@@ -253,7 +257,9 @@ export function Dashboard() {
   const visibleSections = useMemo(
     () =>
       DASHBOARD_SECTION_IDS.filter(
-        (section) => section !== 'overview' && (section !== 'users' || isAdmin)
+        (section) =>
+          section !== 'overview' &&
+          ((section !== 'users' && section !== 'settlement') || isAdmin)
       ),
     [isAdmin]
   )
@@ -404,6 +410,11 @@ export function Dashboard() {
                   onFiltersChange={setUserChartsFilters}
                 />
               </Suspense>
+            </FadeIn>
+          )}
+          {activeSection === 'settlement' && (
+            <FadeIn>
+              <SettlementPanel />
             </FadeIn>
           )}
           {activeSection === 'flow' && (
