@@ -1,4 +1,8 @@
 {
+  "Keep the site description within 200 characters": "サイトの説明は 200 文字以内にしてください",
+  "Shown in search results and link previews. Leave empty to use the default.": "検索結果やリンクのプレビューに表示されます。空欄の場合は既定の説明を使います。",
+  "Site Description": "サイトの説明",
+  "Unified AI API gateway and admin dashboard.": "統合 AI API ゲートウェイと管理ダッシュボード。",
   "translation": {
     "360": "360",
     "1000": "1000",

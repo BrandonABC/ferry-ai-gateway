@@ -1,4 +1,8 @@
 {
+  "Keep the site description within 200 characters": "站点描述不能超过 200 个字符",
+  "Shown in search results and link previews. Leave empty to use the default.": "显示在搜索结果和链接预览中。留空则使用默认描述。",
+  "Site Description": "站点描述",
+  "Unified AI API gateway and admin dashboard.": "统一的 AI API 网关和管理控制台。",
   "translation": {
     "360": "360",
     "1000": "1000",

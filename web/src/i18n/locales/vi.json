@@ -1,4 +1,8 @@
 {
+  "Keep the site description within 200 characters": "Mô tả trang web không được vượt quá 200 ký tự",
+  "Shown in search results and link previews. Leave empty to use the default.": "Hiển thị trong kết quả tìm kiếm và bản xem trước liên kết. Để trống để dùng mô tả mặc định.",
+  "Site Description": "Mô tả trang web",
+  "Unified AI API gateway and admin dashboard.": "Cổng AI API hợp nhất và bảng điều khiển quản trị.",
   "translation": {
     "360": "360",
     "1000": "1000",

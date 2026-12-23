@@ -1,4 +1,8 @@
 {
+  "Keep the site description within 200 characters": "Keep the site description within 200 characters",
+  "Shown in search results and link previews. Leave empty to use the default.": "Shown in search results and link previews. Leave empty to use the default.",
+  "Site Description": "Site Description",
+  "Unified AI API gateway and admin dashboard.": "Unified AI API gateway and admin dashboard.",
   "translation": {
     "360": "360",
     "1000": "1000",

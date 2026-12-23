@@ -143,6 +143,7 @@ export type SystemTaskFilters = {
 export type SiteSettings = {
   Notice: string
   SystemName: string
+  SiteDescription: string
   Logo: string
   Footer: string
   About: string

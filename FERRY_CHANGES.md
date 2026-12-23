@@ -3,7 +3,7 @@
 Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.22-2208
+- Release: 2026.12.22-2303
 - Date: 2026-12-22
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
@@ -11,6 +11,7 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 
 - Deleted: `.github/dependabot.yml`
 - Modified: `README.md`
+- Modified: `common/constants.go`
 - Added: `controller/channel_authenticity.go`
 - Added: `controller/ferry_settlement.go`
 - Added: `controller/ferry_version.go`
@@ -21,12 +22,16 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 - Modified: `middleware/cors.go`
 - Deleted: `middleware/header_nav.go`
 - Deleted: `middleware/header_nav_test.go`
+- Modified: `model/option.go`
 - Modified: `pkg/jsplugin/host.go`
 - Modified: `pluginkit/host.go`
 - Modified: `router/access_token_scope_test.go`
 - Modified: `router/api-router.go`
 - Modified: `router/channel-router.go`
 - Added: `router/ferry_public_routes_test.go`
+- Added: `router/index_page.go`
+- Added: `router/index_page_test.go`
+- Modified: `router/web-router.go`
 - Added: `service/ferry_settlement.go`
 - Added: `service/ferry_settlement_test.go`
 - Added: `service/model_authenticity.go`
@@ -123,7 +128,9 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 - Modified: `web/src/features/system-settings/general/system-info-section.tsx`
 - Deleted: `web/src/features/system-settings/maintenance/header-navigation-section.tsx`
 - Modified: `web/src/features/system-settings/maintenance/update-checker-section.tsx`
+- Modified: `web/src/features/system-settings/site/index.tsx`
 - Modified: `web/src/features/system-settings/site/section-registry.tsx`
+- Modified: `web/src/features/system-settings/types.ts`
 - Modified: `web/src/features/system-update/__tests__/update-checking.test.tsx`
 - Modified: `web/src/features/system-update/api.ts`
 - Modified: `web/src/features/system-update/system-update-action.tsx`

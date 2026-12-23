@@ -15,6 +15,9 @@ var Version = "v0.0.0"            // this hard coding will be replaced automatic
 var SystemName = "New API"
 var Footer = ""
 var Logo = ""
+
+// SiteDescription, when set, replaces the description in the served index page.
+var SiteDescription = ""
 var TopUpLink = ""
 
 // var ChatLink = ""

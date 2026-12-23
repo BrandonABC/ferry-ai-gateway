@@ -1,4 +1,8 @@
 {
+  "Keep the site description within 200 characters": "La description du site ne doit pas dépasser 200 caractères",
+  "Shown in search results and link previews. Leave empty to use the default.": "Affichée dans les résultats de recherche et les aperçus de liens. Laissez vide pour utiliser la valeur par défaut.",
+  "Site Description": "Description du site",
+  "Unified AI API gateway and admin dashboard.": "Passerelle d'API IA unifiée et tableau de bord d'administration.",
   "translation": {
     "360": "360",
     "1000": "1000",
