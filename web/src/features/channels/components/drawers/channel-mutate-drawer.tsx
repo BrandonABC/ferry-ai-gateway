@@ -40,6 +40,7 @@ import {
   Route,
   Settings,
   SlidersHorizontal,
+  Wallet,
   Wand2,
 } from 'lucide-react'
 import {
@@ -106,6 +107,17 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { SecureVerificationDialog } from '@/features/auth/secure-verification'
+import {
+  channelCostQueryKey,
+  getChannelCost,
+} from '@/features/ferry-console/channel-cost/api'
+import { ChannelCostFields } from '@/features/ferry-console/channel-cost/channel-cost-fields'
+import {
+  draftFromChannelCost,
+  EMPTY_CHANNEL_COST_DRAFT,
+  parseChannelCostDraft,
+  type ChannelCostDraft,
+} from '@/features/ferry-console/channel-cost/lib'
 import { PluginIcon } from '@/features/task-plugins/components/plugin-icon'
 import type { PluginIconInput } from '@/features/task-plugins/lib/plugin-icon'
 import { fromRequestPluginConfigDraft } from '@/features/task-plugins/lib/request-plugins'
@@ -518,6 +530,57 @@ export function ChannelMutateDrawer({
     setDrawerSide(requestedSide)
   }
   const channelId = currentRow?.id ?? null
+  // Upstream cost is commercial information, kept to super administrators.
+  const canEditChannelCost = currentUser?.role === ROLE.SUPER_ADMIN
+  const [channelCostDraft, setChannelCostDraft] = useState<ChannelCostDraft>(
+    EMPTY_CHANNEL_COST_DRAFT
+  )
+  const channelCostQuery = useQuery({
+    queryKey: channelCostQueryKey(channelId || 0),
+    queryFn: () => getChannelCost(channelId || 0),
+    enabled: open && isEditing && canEditChannelCost && Boolean(channelId),
+    // Always read the stored cost when the editor opens.
+    staleTime: 0,
+    refetchOnMount: 'always',
+  })
+  // The form is filled once per opening from freshly fetched data, so a
+  // background refetch never overwrites what is being typed.
+  const [channelCostFilledFor, setChannelCostFilledFor] = useState<
+    number | null
+  >(null)
+  useEffect(() => {
+    if (!open) {
+      setChannelCostFilledFor(null)
+      return
+    }
+    if (!isEditing) {
+      setChannelCostDraft(EMPTY_CHANNEL_COST_DRAFT)
+      return
+    }
+    if (
+      channelId &&
+      channelCostFilledFor !== channelId &&
+      channelCostQuery.isSuccess &&
+      !channelCostQuery.isFetching
+    ) {
+      setChannelCostDraft(draftFromChannelCost(channelCostQuery.data))
+      setChannelCostFilledFor(channelId)
+    }
+  }, [
+    open,
+    isEditing,
+    channelId,
+    channelCostFilledFor,
+    channelCostQuery.isSuccess,
+    channelCostQuery.isFetching,
+    channelCostQuery.data,
+  ])
+  // Nothing is written until the stored cost has loaded, so an edit never
+  // clears a cost it has not seen.
+  const channelCostToSave =
+    canEditChannelCost && (!isEditing || channelCostFilledFor === channelId)
+      ? parseChannelCostDraft(channelCostDraft)
+      : undefined
   const sensitiveLocked = isEditing && !canEditSensitive
   const [providerTarget, setProviderTarget] =
     useState<ChannelProviderTarget | null>(null)
@@ -1718,6 +1781,7 @@ export function ChannelMutateDrawer({
     currentRow,
     isEditing,
     isMultiKeyChannel,
+    channelCost: channelCostToSave,
     onSuccess: handleSuccess,
   })
 
@@ -5058,6 +5122,32 @@ export function ChannelMutateDrawer({
         }
         other={
           <>
+            {canEditChannelCost && (
+              <div
+                role='group'
+                aria-label={t('Upstream cost')}
+                className={channelConfigurationBlockClassName(
+                  channelCostToSave?.valid === false ? 'error' : 'idle',
+                  'space-y-4'
+                )}
+              >
+                <CardHeading
+                  title={t('Upstream cost')}
+                  icon={<Wallet className='size-4' />}
+                />
+                <p className='text-muted-foreground text-xs'>
+                  {t(
+                    'Used by the settlement page to estimate what this upstream is owed. Leave the discount empty if there is no cost yet. Only super administrators see this.'
+                  )}
+                </p>
+                <ChannelCostFields
+                  idPrefix='channel-editor-cost'
+                  draft={channelCostDraft}
+                  onChange={setChannelCostDraft}
+                  disabled={isEditing && channelCostFilledFor !== channelId}
+                />
+              </div>
+            )}
             <div
               role='group'
               aria-label={t('Channel Extra Settings')}

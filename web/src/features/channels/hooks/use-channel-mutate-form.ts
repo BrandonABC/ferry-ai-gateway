@@ -16,10 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { saveChannelCosts } from '@/features/ferry-console/channel-cost/api'
+import type { ChannelCost } from '@/features/ferry-console/channel-cost/lib'
 import {
   ADMIN_PERMISSION_ACTIONS,
   ADMIN_PERMISSION_RESOURCES,
@@ -42,6 +44,11 @@ type UseChannelMutateFormParams = {
   currentRow?: Channel | null
   isEditing: boolean
   isMultiKeyChannel: boolean
+  /**
+   * The upstream cost to save with the channel; undefined leaves the stored
+   * cost alone.
+   */
+  channelCost?: { valid: true; cost: ChannelCost | null } | { valid: false }
   onSuccess: () => void
 }
 
@@ -59,6 +66,7 @@ const SENSITIVE_UPDATE_FIELDS = [
 
 export function useChannelMutateForm(props: UseChannelMutateFormParams) {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
   const currentUser = useAuthStore((s) => s.auth.user)
   const canEditSensitive = hasPermission(
     currentUser,
@@ -69,7 +77,26 @@ export function useChannelMutateForm(props: UseChannelMutateFormParams) {
   return useMutation({
     mutationFn: async (
       data: ChannelFormValues
-    ): Promise<{ messageKey: string; channelId?: number }> => {
+    ): Promise<{
+      messageKey: string
+      channelId?: number
+      costSaveError?: unknown
+    }> => {
+      const channelCost = props.channelCost
+      if (channelCost?.valid === false) {
+        throw new Error(t('Fix the upstream cost before saving'))
+      }
+      // The channel is already saved when this runs, so a failure here is
+      // reported on its own instead of failing the whole save.
+      const saveCost = async (channelIds: number[]) => {
+        if (!channelCost?.valid || channelIds.length === 0) return undefined
+        try {
+          await saveChannelCosts(channelIds, channelCost.cost)
+          return undefined
+        } catch (error) {
+          return error
+        }
+      }
       if (props.isEditing && props.currentRow) {
         const payload = transformFormDataToUpdatePayload(
           data,
@@ -103,7 +130,10 @@ export function useChannelMutateForm(props: UseChannelMutateFormParams) {
         if (!response.success) {
           throw createServerError(response, t(ERROR_MESSAGES.UPDATE_FAILED))
         }
-        return { messageKey: SUCCESS_MESSAGES.UPDATED }
+        return {
+          messageKey: SUCCESS_MESSAGES.UPDATED,
+          costSaveError: await saveCost([props.currentRow.id]),
+        }
       }
 
       const payload = transformFormDataToCreatePayload(data)
@@ -112,13 +142,27 @@ export function useChannelMutateForm(props: UseChannelMutateFormParams) {
         throw createServerError(response, t(ERROR_MESSAGES.CREATE_FAILED))
       }
       // A login plugin opens its login dialog on the new channel.
+      const createdIds: number[] = response.data?.ids ?? []
       return {
         messageKey: SUCCESS_MESSAGES.CREATED,
-        channelId: response.data?.ids?.[0],
+        channelId: createdIds[0],
+        costSaveError: await saveCost(createdIds),
       }
     },
     onSuccess: (result) => {
       toast.success(t(result.messageKey))
+      if (props.channelCost?.valid) {
+        // The editor reloads costs from here; a cached copy would write the
+        // old cost back on the next save.
+        void queryClient.invalidateQueries({ queryKey: ['ferry-channel-cost'] })
+        void queryClient.invalidateQueries({ queryKey: ['ferry-settlement'] })
+      }
+      if (result.costSaveError) {
+        handleServerError(
+          result.costSaveError,
+          t('The channel was saved, but its upstream cost was not')
+        )
+      }
       props.onSuccess()
     },
     onError: (error: unknown) => {

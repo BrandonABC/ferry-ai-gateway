@@ -22,6 +22,10 @@ var SiteDescription = ""
 // SitePreviewImage, when set, is the link preview image of the served index
 // page. Link previews often cannot show SVG, so this is usually a PNG.
 var SitePreviewImage = ""
+
+// FerrySettlementConfig is the JSON settlement setting: the USD to CNY rate
+// and each channel's upstream cost. It is edited from the settlement page.
+var FerrySettlementConfig = ""
 var TopUpLink = ""
 
 // var ChatLink = ""

@@ -3,8 +3,8 @@
 Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0.
 
-- Release: 2026.12.23-1005
-- Date: 2026-12-23
+- Release: 2026.12.25-1414
+- Date: 2026-12-25
 - Based on upstream commit: [`bd900c868`](https://github.com/QuantumNous/new-api/commit/bd900c868ca578dbb1316288233fa86cacea929d)
 
 ## Files changed from upstream
@@ -16,6 +16,7 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 - Added: `controller/ferry_settlement.go`
 - Added: `controller/ferry_version.go`
 - Modified: `controller/misc.go`
+- Modified: `controller/option.go`
 - Deleted: `controller/rankings.go`
 - Modified: `main.go`
 - Modified: `middleware/access_token_routes.go`
@@ -59,9 +60,19 @@ Ferry AI Gateway is an open-source AI API relay platform, a modified version of
 - Modified: `web/src/features/channels/components/channels-provider.tsx`
 - Modified: `web/src/features/channels/components/data-table-row-actions.tsx`
 - Added: `web/src/features/channels/components/dialogs/channel-authenticity-dialog.tsx`
+- Modified: `web/src/features/channels/components/drawers/channel-mutate-drawer.tsx`
+- Added: `web/src/features/channels/hooks/__tests__/channel-cost-save.test.tsx`
+- Modified: `web/src/features/channels/hooks/use-channel-mutate-form.ts`
+- Added: `web/src/features/dashboard/components/settlement/__tests__/channel-costs.test.tsx`
+- Added: `web/src/features/dashboard/components/settlement/channel-cost-dialog.tsx`
+- Added: `web/src/features/dashboard/components/settlement/settlement-config.ts`
 - Added: `web/src/features/dashboard/components/settlement/settlement-panel.tsx`
 - Modified: `web/src/features/dashboard/index.tsx`
 - Modified: `web/src/features/dashboard/section-registry.tsx`
+- Added: `web/src/features/ferry-console/channel-cost/__tests__/draft.test.ts`
+- Added: `web/src/features/ferry-console/channel-cost/api.ts`
+- Added: `web/src/features/ferry-console/channel-cost/channel-cost-fields.tsx`
+- Added: `web/src/features/ferry-console/channel-cost/lib.ts`
 - Added: `web/src/features/ferry-console/my-prices/__tests__/my-prices.test.tsx`
 - Added: `web/src/features/ferry-console/my-prices/index.tsx`
 - Renamed: `web/src/features/home/components/connection-line.tsx` → `web/src/features/ferry-console/my-prices/select-account-models.ts`

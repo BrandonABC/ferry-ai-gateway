@@ -85,6 +85,7 @@ func InitOptionMap() {
 	common.OptionMap["Logo"] = common.Logo
 	common.OptionMap["SiteDescription"] = common.SiteDescription
 	common.OptionMap["SitePreviewImage"] = common.SitePreviewImage
+	common.OptionMap["FerrySettlementConfig"] = common.FerrySettlementConfig
 	common.OptionMap["ServerAddress"] = ""
 	common.OptionMap["TaskPublicAddress"] = system_setting.TaskPublicAddress
 	common.OptionMap["WorkerUrl"] = system_setting.WorkerUrl
@@ -637,6 +638,8 @@ func updateOptionMap(key string, value string) (err error) {
 		common.SiteDescription = value
 	case "SitePreviewImage":
 		common.SitePreviewImage = value
+	case "FerrySettlementConfig":
+		common.FerrySettlementConfig = value
 	case "WeChatServerAddress":
 		common.WeChatServerAddress = value
 	case "WeChatServerToken":

@@ -215,6 +215,8 @@ func SetApiRouter(router *gin.Engine) {
 			optionRoute.PUT("/", controller.UpdateOption)
 			optionRoute.PUT("/passkey/domains", controller.UpdatePasskeyDomains)
 			optionRoute.GET("/ferry_settlement", controller.GetFerrySettlement)
+			optionRoute.GET("/ferry_channel_cost/:id", controller.GetFerryChannelCost)
+			optionRoute.PUT("/ferry_channel_cost", controller.UpdateFerryChannelCosts)
 			optionRoute.GET("/model_pricing", controller.GetModelPricingConfig)
 			optionRoute.GET("/model_pricing/issues", controller.GetModelPricingIssues)
 			optionRoute.PATCH("/model_pricing", controller.UpdateModelPricingConfig)
